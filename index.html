@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta property="og:title" content="Muhammad Fahri Abdurohman">
+<meta property="og:description" content="Haiii!!! Welcome to my website! kamus simple financial By Fahri">
+<meta property="og:image" content="https://i.ibb.co.com/Gw8RgLR/ebf39197-e249-4e43-8c3c-8dd950ae1a12.jpg">
+<meta property="twitter:image" content="https://i.ibb.co.com/Gw8RgLR/ebf39197-e249-4e43-8c3c-8dd950ae1a12.jpg">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaBossID By Fahri Luxury</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & PREMIUM DARK THEME BASE --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background 0.3s, border-color 0.3s, transform 0.2s;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top right, #111827, #090d16);
+            color: #f1f5f9;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- STYLISH GLASS HEADER --- */
+        .header-box {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding: 16px 0;
+        }
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .brand-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+        .brand-title {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: #ffffff;
+            text-decoration: none;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        .brand-title span { 
+            color: #3b82f6; 
+            text-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+        .brand-author {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #94a3b8;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        
+        .hamburger-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.2rem;
+            color: #ffffff;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 10px;
+            z-index: 1001;
+        }
+        .hamburger-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* --- PREMIUM SIDEBAR DRAWER --- */
+        .sidebar-drawer {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 320px;
+            height: 100%;
+            background: #0b0f19;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            z-index: 1000;
+            box-shadow: 10px 0 40px rgba(0,0,0,0.5);
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .sidebar-drawer.open {
+            transform: translateX(320px);
+        }
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 18px;
+        }
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow-y: auto;
+        }
+        .sidebar-item button {
+            width: 100%;
+            background: none;
+            border: 1px solid transparent;
+            color: #94a3b8;
+            padding: 14px 18px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .sidebar-item button:hover {
+            background: rgba(255, 255, 255, 0.03);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        .sidebar-item button.active {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            border-color: #3b82f6;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(3, 7, 18, 0.6);
+            backdrop-filter: blur(6px);
+            z-index: 998;
+            display: none;
+        }
+        .drawer-overlay.show { display: block; }
+
+        /* --- MAIN CONTENT & TITLES --- */
+        main { padding: 50px 0; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: fadeIn 0.4s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .text-center { text-align: center; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 1rem; }
+        .mb-4 { margin-bottom: 1.5rem; }
+        .mb-5 { margin-bottom: 3rem; }
+        .fw-bold { font-weight: 700; }
+        .text-muted { color: #94a3b8; }
+        .small { font-size: 0.875rem; }
+
+        /* --- GLASSMORPHISM CARD SYSTEM --- */
+        .card {
+            background: rgba(30, 41, 59, 0.35);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            margin-bottom: 35px;
+        }
+        
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .grid-calc { display: grid; grid-template-columns: 5fr 7fr; gap: 35px; align-items: start; }
+
+        .icon-box {
+            width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 18px;
+        }
+        .bg-p-light { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.2); }
+        .bg-s-light { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .bg-w-light { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .bg-d-light { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.2); }
+
+        /* --- LUXURY DICTIONARY ENCYCLOPEDIA --- */
+        .dict-category-title {
+            font-size: 1.4rem; font-weight: 800; color: #ffffff; margin: 45px 0 20px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 12px;
+        }
+        .dict-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        .dict-item { 
+            background: rgba(15, 23, 42, 0.4); 
+            border: 1px solid rgba(255, 255, 255, 0.04); 
+            border-radius: 16px; 
+            padding: 22px; 
+        }
+        .dict-item:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-2px);
+            background: rgba(15, 23, 42, 0.6);
+        }
+        .dict-term { font-size: 1.05rem; font-weight: 700; color: #3b82f6; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+        .dict-term span { font-size: 0.7rem; color: #94a3b8; background: rgba(255, 255, 255, 0.05); padding: 3px 8px; border-radius: 6px; font-weight: 600; border: 1px solid rgba(255,255,255,0.02); }
+        .dict-def { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 12px; }
+        .dict-ex { font-size: 0.82rem; background: rgba(0, 0, 0, 0.2); border-left: 3px solid #475569; padding: 8px 12px; color: #94a3b8; border-radius: 0 8px 8px 0; }
+
+        /* --- PREMIUM SYSTEM BOXES --- */
+        .edu-section {
+            background: rgba(30, 41, 59, 0.5);
+            border-left: 4px solid #3b82f6;
+            padding: 22px;
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 30px;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            border-right: 1px solid rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+        }
+        .edu-section h3 { font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
+        .edu-section p { font-size: 0.9rem; color: #94a3b8; margin-bottom: 14px; }
+        .case-study {
+            background-color: rgba(0, 0, 0, 0.25);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        .case-study strong { color: #ffffff; }
+
+        /* --- CYBERPUNK TRADINGVIEW ENGINE --- */
+        .tradingview-box {
+            background: #070a13; border-radius: 20px; padding: 25px; color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.05); position: relative;
+        }
+        .tv-header {
+            display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 16px; margin-bottom: 24px;
+        }
+        .tv-market-info { display: flex; align-items: center; gap: 12px; }
+        .tv-dot { width: 8px; height: 8px; background-color: #10b981; border-radius: 50%; display: inline-block; box-shadow: 0 0 10px #10b981; }
+
+        .chart-timeline-viewport {
+            background: linear-gradient(180deg, #0b0f19 0%, #070a13 100%);
+            border-radius: 16px; padding: 60px 20px; min-height: 340px; border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative; display: flex; justify-content: space-between; align-items: center; overflow-x: auto; gap: 15px;
+        }
+        .chart-grid-lines {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; padding: 20px 0; opacity: 0.03;
+        }
+        .grid-line { width: 100%; height: 1px; background-color: #ffffff; }
+
+        .candle-node { display: flex; flex-direction: column; align-items: center; position: relative; flex: 1; min-width: 65px; }
+        .candle-time-lbl { font-size: 0.68rem; color: #475569; margin-top: 20px; font-family: monospace; }
+
+        .signal-badge {
+            position: absolute; padding: 5px 10px; border-radius: 6px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); white-space: nowrap; z-index: 5; opacity: 0; transform: scale(0.8); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .signal-badge.show { opacity: 1; transform: scale(1); }
+        .badge-buy-signal { background-color: #10b981; color: #fff; bottom: -35px; border: 1px solid #34d399; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+        .badge-sell-signal { background-color: #ef4444; color: #fff; top: -35px; border: 1px solid #f87171; box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+
+        .timeline-wick { width: 2px; background-color: #334155; position: relative; height: 180px; display: flex; justify-content: center; }
+        .timeline-body { width: 26px; position: absolute; border-radius: 4px; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .trend-control-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; }
+        .btn-trend {
+            border: 1px solid rgba(255, 255, 255, 0.05); background-color: rgba(255, 255, 255, 0.03); color: #94a3b8; padding: 15px; border-radius: 14px; font-family: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-trend:hover { background-color: rgba(255, 255, 255, 0.07); color: #ffffff; }
+        .btn-trend.active-bullish { background-color: #10b981; color: #fff; border-color: #10b981; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4); }
+        .btn-trend.active-bearish { background-color: #ef4444; color: #fff; border-color: #ef4444; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4); }
+
+        /* --- MODERN CONTROLS & NEON SLIDERS --- */
+        .form-group { margin-bottom: 24px; }
+        .form-label-box { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; color: #cbd5e1; margin-bottom: 12px; }
+        .range-slider { 
+            width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 6px; outline: none; accent-color: #3b82f6; cursor: pointer; 
+        }
+        .select-custom, .input-inline-box input, .input-inline-box select { 
+            width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); font-family: inherit; font-size: 0.92rem; font-weight: 600; color: #ffffff; background-color: #0f172a; outline: none; 
+        }
+        .select-custom:focus, .input-inline-box input:focus { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59, 130, 246, 0.2); }
+        
+        .budget-display-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .budget-box { background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255, 255, 255, 0.04); border-radius: 16px; padding: 18px; }
+        .budget-box span { display: block; }
+        .budget-title { font-size: 10px; font-weight: 800; color: #94a3b8; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; }
+        .budget-value { font-weight: 700; font-size: 1.05rem; color: #ffffff; }
+
+        /* --- SPECIAL RATIO PANEL CARDS --- */
+        .dark-card { background: linear-gradient(145deg, #0f172a, #020617); color: #ffffff; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .dark-header { display: flex; justify-content: space-between; align-items: center; }
+        .badge-risk { padding: 6px 14px; border-radius: 8px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+        .bg-warning { background-color: #d97706; color: #ffffff; box-shadow: 0 0 15px rgba(217, 119, 6, 0.3); }
+        .bg-danger { background-color: #dc2626; color: #ffffff; box-shadow: 0 0 15px rgba(220, 38, 38, 0.3); }
+        .bg-success { background-color: #059669; color: #ffffff; box-shadow: 0 0 15px rgba(5, 150, 105, 0.3); }
+
+        .alert-box-info { background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.15); color: #a7f3d0; padding: 20px; border-radius: 16px; font-size: 0.92rem; }
+
+        /* --- STYLING UTILITY & TABLES FOR v12.0 --- */
+        .feature-divider { margin: 35px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .input-inline-box { display: flex; gap: 12px; margin-bottom: 18px; }
+        .btn-functional { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; border: none; padding: 14px 24px; border-radius: 12px; font-family: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; white-space: nowrap; box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2); }
+        .btn-functional:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4); }
+        
+        .projection-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.88rem; text-align: left; }
+        .projection-table th, .projection-table td { padding: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+        .projection-table th { background-color: rgba(15, 23, 42, 0.6); color: #94a3b8; font-weight: 700; }
+        .projection-table tbody tr:hover { background-color: rgba(255, 255, 255, 0.02); }
+
+        footer { border-top: 1px solid rgba(255, 255, 255, 0.05); padding: 30px 0; text-align: center; margin-top: 60px; background: rgba(15, 23, 42, 0.2); }
+
+        @media (max-width: 768px) {
+            .grid-3, .grid-2, .grid-calc, .budget-display-container, .input-inline-box { grid-template-columns: 1fr; flex-direction: column; }
+            .dark-card { min-height: auto; gap: 20px; }
+            .trend-control-panel { grid-template-columns: 1fr; }
+            .dict-grid { grid-template-columns: 1fr; }
+            .btn-functional { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="drawer-overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    <nav class="sidebar-drawer" id="sidebar">
+        <div class="sidebar-header">
+            <div>
+                <span class="fw-bold" style="font-size: 1.35rem; color:#ffffff;">Fa<span style="color:#3b82f6;">BossID</span></span>
+                <p style="font-size: 0.6rem; color: #64748b; font-weight:700; letter-spacing: 1px; margin-top:2px;">Sovereign Protocol Panel By Fahri</p>
+            </div>
+            <button class="hamburger-btn" onclick="toggleMenu()" style="background:none; border:none; color:#94a3b8;"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="sidebar-item"><button id="nav-home" class="active" onclick="navigateTo('home')"><i class="fa-solid fa-house-laptop"></i> Dashboard Utama</button></li>
+            <li class="sidebar-item"><button id="nav-chart" onclick="navigateTo('chart')"><i class="fa-solid fa-chart-line"></i> Trading</button></li>
+            <li class="sidebar-item"><button id="nav-kas" onclick="navigateTo('kas')"><i class="fa-solid fa-wallet"></i> Alokasi Kas & Negara</button></li>
+            <li class="sidebar-item"><button id="nav-reksa" onclick="navigateTo('reksa')"><i class="fa-solid fa-layer-group"></i> Reksadana</button></li>
+            <li class="sidebar-item"><button id="nav-invest" onclick="navigateTo('invest')"><i class="fa-solid fa-building-columns"></i> Investasi Fisik & Bisnis</button></li>
+            <li class="sidebar-item"><button id="nav-darurat" onclick="navigateTo('darurat')"><i class="fa-solid fa-shield-halved"></i> Dana Darurat & Proteksi</button></li>
+            <li class="sidebar-item"><button id="nav-utang" onclick="navigateTo('utang')"><i class="fa-solid fa-handshake-slash"></i> Manajemen Utang</button></li>
+        </ul>
+    </nav>
+
+    <header class="header-box">
+        <div class="container header-container">
+            <div class="brand-wrapper">
+                <a href="#" class="brand-title">Fa<span>BossID</span></a>
+                <small class="brand-author">By Fahri Luxury</small>
+            </div>
+            <button class="hamburger-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i> Menu</button>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div id="pane-home" class="tab-pane active">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold mb-3" style="font-size: 2.4rem; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"> Kamus & Fondasi Keuangan</h1>
+                <p class="text-muted small" style="max-width: 650px; margin: 0 auto;">Pelajari 100+ istilah esensial ekonomi, pasar modal, dan pengelolaan aset makro di bawah ini.</p>
+            </div>
+
+            <div class="dict-category-title"><i class="fa-solid fa-wallet" style="color:#3b82f6;"></i> 1.Finansial Pribadi</div>
+            <div class="dict-grid">
+                <div class="dict-item"><div class="dict-term">Cashflow <span>In/Out</span></div><div class="dict-def">Arus kas keluar masuknya dana tunai dalam satu periode.</div><div class="dict-ex">Ex: Catatan pemasukan gaji dan pengeluaran makan bulanan.</div></div>
+                <div class="dict-item"><div class="dict-term">Net Worth <span>Aset - Utang</span></div><div class="dict-def">Kekayaan bersih riil setelah total aset dikurangi kewajiban utang.</div><div class="dict-ex">Ex: Total tabungan Rp10jt dikurangi sisa cicilan HP Rp3jt = Net Worth Rp7jt.</div></div>
+                <div class="dict-item"><div class="dict-term">Compound Interest <span>Bunga Majemuk</span></div><div class="dict-def">Efek bunga bergulung di mana profit investasi menghasilkan profit baru lagi.</div><div class="dict-ex">Ex: Investasi Rp1jt profit 10% jadi Rp1,1jt, tahun depan profit dihitung dari Rp1,1jt.</div></div>
+                <div class="dict-item"><div class="dict-term">Inflation <span>Daya Beli</span></div><div class="dict-def">Penurunan nilai mata uang yang menyebabkan harga barang naik dari tahun ke tahun.</div><div class="dict-ex">Ex: Harga bakso melonjak dari Rp10rb di 2016 menjadi Rp20rb di 2026.</div></div>
+                <div class="dict-item"><div class="dict-term">Emergency Fund <span>Siaga</span></div><div class="dict-def">Dana cadangan khusus yang terpisah untuk kondisi kritis tak terduga.</div><div class="dict-ex">Ex: Menyimpan uang setara 4x pengeluaran bulanan untuk jaga-jaga jika di-PHK.</div></div>
+                <div class="dict-item"><div class="dict-term">Debt-to-Income Ratio <span>Batas Utang</span></div><div class="dict-def">Persentase perbandingan beban cicilan bulanan dengan total gaji bersih.</div><div class="dict-ex">Ex: Batas aman maksimal adalah 30% dari total penghasilan bulanan.</div></div>
+                <div class="dict-item"><div class="dict-term">Passive Income <span>Arus Kas Pasif</span></div><div class="dict-def">Pendapatan yang terus mengalir tanpa menuntut aktivitas kerja fisik harian.</div><div class="dict-ex">Ex: Pendapatan rutin bulanan hasil dari kontrakan atau dividen saham.</div></div>
+                <div class="dict-item"><div class="dict-term">Active Income <span>Uang Aktif</span></div><div class="dict-def">Pendapatan yang diperoleh langsung dengan menukar tenaga, waktu, dan keahlian.</div><div class="dict-ex">Ex: Gaji bulanan kantoran, upah lembur, atau komisi proyek freelance.</div></div>
+                <div class="dict-item"><div class="dict-term">Capital Gain <span>Profit Modal</span></div><div class="dict-def">Keuntungan yang didapat dari selisih harga jual aset yang lebih tinggi dari harga beli.</div><div class="dict-ex">Ex: Beli emas di harga Rp1jt, lalu menjualnya saat harga naik menjadi Rp1,3jt.</div></div>
+                <div class="dict-item"><div class="dict-term">Capital Loss <span>Kerugian Modal</span></div><div class="dict-def">Kerugian akibat harga jual aset lebih rendah dibanding saat pertama kali dibeli.</div><div class="dict-ex">Ex: Terpaksa menjual reksadana di harga Rp800rb padahal beli di modal Rp1jt.</div></div>
+                <div class="dict-item"><div class="dict-term">Financial Freedom <span>Mandiri</span></div><div class="dict-def">Kondisi bebas finansial di mana passive income sudah menutupi biaya hidup.</div><div class="dict-ex">Ex: Tidak perlu kerja keras lagi karena investasi bulanan sudah mencukupi makan harian.</div></div>
+                <div class="dict-item"><div class="dict-term">Liquidity <span>Likuiditas</span></div><div class="dict-def">Tingkat kecepatan suatu aset untuk dicairkan kembali menjadi uang tunai.</div><div class="dict-ex">Ex: Tabungan bank bersifat sangat likuid, sedangkan properti rumah tidak likuid.</div></div>
+                <div class="dict-item"><div class="dict-term">Consumptive Debt <span>Utang Buruk</span></div><div class="dict-def">Pinjaman yang digunakan membeli barang drop value yang tidak menghasilkan uang.</div><div class="dict-ex">Ex: Membeli baju streetwear hypebeast pakai paylater cicilan 12 bulan.</div></div>
+                <div class="dict-item"><div class="dict-term">Productive Debt <span>Utang Baik</span></div><div class="dict-def">Pinjaman modal yang diputar kembali untuk menghasilkan profit lebih besar.</div><div class="dict-ex">Ex: Pinjam uang ke bank untuk beli mesin cetak baju demi ekspansi bisnis distro.</div></div>
+                <div class="dict-item"><div class="dict-term">Lifestyle Creep <span>Inflasi Gaya Hidup</span></div><div class="dict-def">Jebakan sosiologis di mana pengeluaran konsumtif otomatis naik mengikuti peningkatan gaji.</div><div class="dict-ex">Ex: Waktu gaji Rp5jt makan di warteg, pas naik jadi Rp15jt mendadak nongkrong di kafe mahal terus.</div></div>
+                <div class="dict-item"><div class="dict-term">The 4% Rule <span>Aturan FIRE</span></div><div class="dict-def">Batas aman penarikan dana investasi per tahun di masa pensiun agar uang pokok tidak habis.</div><div class="dict-ex">Ex: Memiliki portofolio Rp1 Milyar, berarti aman mengambil Rp40jt setahun untuk biaya hidup.</div></div>
+                <div class="dict-item"><div class="dict-term">Rule of 72 <span>Lipat Ganda</span></div><div class="dict-def">Formula cepat menghitung durasi waktu yang dibutuhkan agar dana investasi berkembang 2x lipat.</div><div class="dict-ex">Ex: Investasi dengan bunga 12% per tahun akan berlipat ganda dalam waktu 6 tahun (72 / 12).</div></div>
+                <div class="dict-item"><div class="dict-term">Good Debt <span>Utang Pengungkit</span></div><div class="dict-def">Kewajiban finansial yang menghasilkan arus kas masuk berkala lebih besar dari biaya cicilan.</div><div class="dict-ex">Ex: Mengambil kredit ruko untuk disewakan kembali dengan profit bersih bulanan.</div></div>
+                <div class="dict-item"><div class="dict-term">Bad Debt <span>Utang Macet</span></div><div class="dict-def">Segala bentuk pinjaman dana bunga tinggi untuk barang habis pakai yang nilainya langsung turun.</div><div class="dict-ex">Ex: Gesek kartu kredit demi beli tiket konser luar negeri tanpa rencana cadangan pelunasan.</div></div>
+            </div>
+
+            <div class="dict-category-title"><i class="fa-solid fa-chart-line" style="color:#10b981;"></i> 2.Trading & Analisis</div>
+            <div class="dict-grid">
+                <div class="dict-item"><div class="dict-term">Candlestick <span>Grafik Batang</span></div><div class="dict-def">Grafik batangan penunjuk fluktuasi harga pasar dalam durasi waktu tertentu.</div><div class="dict-ex">Ex: Batang hijau menandakan closing harga naik, merah menandakan harga turun.</div></div>
+                <div class="dict-item"><div class="dict-term">Bullish <span>Uptrend</span></div><div class="dict-def">Kondisi pasar di mana tren harga bergerak merangkak naik secara dominan.</div><div class="dict-ex">Ex: Grafik crypto melonjak tinggi dipicu aksi beli massal investor institusi.</div></div>
+                <div class="dict-item"><div class="dict-term">Bearish <span>Downtrend</span></div><div class="dict-def">Kondisi pasar di mana tren harga ambles turun akibat tekanan jual hebat.</div><div class="dict-ex">Ex: Harga pasar saham terus melemah karena kepanikan isu resesi ekonomi global.</div></div>
+                <div class="dict-item"><div class="dict-term">Take Profit (TP) <span>Realisasi</span></div><div class="dict-def">Tindakan mengeksekusi penjualan aset untuk mengamankan profit riil.</div><div class="dict-ex">Ex: Menjual Bitcoin di target Rp1,2 Milyar demi mengunci keuntungan 20%.</div></div>
+                <div class="dict-item"><div class="dict-term">Cut Loss (CL) <span>Batasi Rugi</span></div><div class="dict-def">Tindakan menjual rugi aset demi memotong risiko amblas yang jauh lebih dalam.</div><div class="dict-ex">Ex: Menjual koin crypto saat turun 5% agar modal berharga tidak lenyap total.</div></div>
+                <div class="dict-item"><div class="dict-term">Support <span>Lantai Harga</span></div><div class="dict-def">Area psikologis terbawah di mana penurunan harga cenderung tertahan lalu memantul.</div><div class="dict-ex">Ex: Saham X selalu gagal turun melewati Rp1.000 karena banyak antrean beli.</div></div>
+                <div class="dict-item"><div class="dict-term">Resistance <span>Atap Harga</span></div><div class="dict-def">Area psikologis teratas di mana kenaikan harga cenderung tertahan lalu jatuh lagi.</div><div class="dict-ex">Ex: Harga emas tertahan di Rp1.500.000 karena pelaku pasar serentak jualan di situ.</div></div>
+                <div class="dict-item"><div class="dict-term">Volatilitas <span>Fluktuasi</span></div><div class="dict-def">Kecepatan dan besarnya jarak naik turun harga suatu aset dalam waktu singkat.</div><div class="dict-ex">Ex: Crypto memiliki volatilitas super ekstrem, sementara reksadana uang sangat kalem.</div></div>
+                <div class="dict-item"><div class="dict-term">Order Book <span>Antrean</span></div><div class="dict-def">Daftar tabel elektronik berisi daftar harga antrean beli (bid) dan antrean jual (ask).</div><div class="dict-ex">Ex: Melihat volume antrean di harga Rp500 sebelum memutuskan klik beli.</div></div>
+                <div class="dict-item"><div class="dict-term">Scalping <span>Trading Kilat</span></div><div class="dict-def">Gaya trading super cepat memanfaatkan mikro pergerakan harga dalam hitungan menit.</div><div class="dict-ex">Ex: Masuk beli jam 09:01 lalu langsung jual jam 09:03 demi profit tipis.</div></div>
+                <div class="dict-item"><div class="dict-term">Swing Trading <span>Tren Menengah</span></div><div class="dict-def">Gaya trading menahan aset selama beberapa hari hingga minggu demi menangkap momentum.</div><div class="dict-ex">Ex: Beli saham di hari Senin saat support, lalu baru dilepas Jumat depan saat resistance.</div></div>
+                <div class="dict-item"><div class="dict-term">Whale <span>Bandar Besar</span></div><div class="dict-def">Istilah bagi individu/institusi pemilik modal jumbo penentu arah gerak harga pasar.</div><div class="dict-ex">Ex: Akun institusi membeli Bitcoin senilai Rp500 Triliun sekaligus hingga grafik tegak lurus.</div></div>
+                <div class="dict-item"><div class="dict-term">FOMO <span>Ikut-ikutan</span></div><div class="dict-def">Fear of Missing Out, takut ketinggalan momen profit sehingga asal beli di pucuk harga.</div><div class="dict-ex">Ex: Ikut beli koin meme yang sudah naik 500% tanpa analisis akibat panik melihat status medsos.</div></div>
+                <div class="dict-item"><div class="dict-term">Price Action <span>Aksi Harga Pure</span></div><div class="dict-def">Analisis pasar murni berdasarkan pergerakan grafik historis tanpa bantuan indikator teknikal rumit.</div><div class="dict-ex">Ex: Mengidentifikasi pola pembalikan arah candlestick Engulfing di area support krusial.</div></div>
+                <div class="dict-item"><div class="dict-term">Order Flow <span>Aliran Pesanan</span></div><div class="dict-def">Metode pelacakan transaksi jual-beli riil dari para institusi besar yang sedang mengeksekusi pasar.</div><div class="dict-ex">Ex: Memantau lonjakan transaksi beli tak wajar di pasar opsi berjangka sebelum harga meledak.</div></div>
+                <div class="dict-item"><div class="dict-term">Relative Strength Index (RSI) <span>Jenuh Pasar</span></div><div class="dict-def">Indikator momentum untuk mengukur area jenuh beli (overbought >70) atau jenuh jual (oversold <30).</div><div class="dict-ex">Ex: Menahan diri beli aset karena grafik RSI di timeframe 4 jam sudah menyentuh level ekstrem 85.</div></div>
+            </div>
+
+            <div class="dict-category-title"><i class="fa-solid fa-layer-group" style="color:#06b6d4;"></i> 3.Reksadana & Pasar Modal</div>
+            <div class="dict-grid">
+                <div class="dict-item"><div class="dict-term">Reksadana <span>Kolektif</span></div><div class="dict-def">Wadah mengumpulkan dana masyarakat untuk dikelola Manajer Investasi (MI).</div><div class="dict-ex">Ex: Patungan dana Rp100rb bareng ribuan orang untuk dikelola profesional.</div></div>
+                <div class="dict-item"><div class="dict-term">RPU <span>Pasar Uang</span></div><div class="dict-def">Reksadana berisiko terendah yang dialokasikan pada instrumen pasar uang & deposito.</div><div class="dict-ex">Ex: Tempat menyimpan uang jangka pendek karena grafik stabil naik tiap hari.</div></div>
+                <div class="dict-item"><div class="dict-term">RDPT <span>Pendapatan Tetap</span></div><div class="dict-def">Reksadana obligasi/surat utang negara dengan profit moderat yang stabil.</div><div class="dict-ex">Ex: Portofolio yang cocok untuk target beli laptop baru dalam 2-3 tahun mendatang.</div></div>
+                <div class="dict-item"><div class="dict-term">RDS <span>Saham</span></div><div class="dict-def">Reksadana risiko tinggi yang mayoritas dananya ditaruh pada bursa efek saham.</div><div class="dict-ex">Ex: Investasi jangka panjang di atas 5 tahun demi imbal hasil maksimal.</div></div>
+                <div class="dict-item"><div class="dict-term">NAB <span>Nilai Aset Bersih</span></div><div class="dict-def">Harga atau nilai instrumen per satu unit penyertaan reksadana saat itu.</div><div class="dict-ex">Ex: Cek aplikasi investasi, NAB hari ini Rp1.500 per unit reksadana pasar uang.</div></div>
+                <div class="dict-item"><div class="dict-term">Manajer Investasi (MI) <span>Pengelola</span></div><div class="dict-def">Perusahaan profesional pengelola dana investor ke instrumen pasar modal.</div><div class="dict-ex">Ex: MI memutarkan uang kita ke instrumen obligasi pemerintah yang kredibel.</div></div>
+                <div class="dict-item"><div class="dict-term">Bank Kustodian <span>Brankas</span></div><div class="dict-def">Bank independen penyimpan fisik dana dan pengawas administrasi reksadana.</div><div class="dict-ex">Ex: Uang reksadana tidak dipegang MI, melainkan aman di Bank Kustodian berizin OJK.</div></div>
+                <div class="dict-item"><div class="dict-term">Obligasi <span>Surat Utang</span></div><div class="dict-def">Surat pernyataan utang jangka panjang yang diterbitkan pemerintah/swasta dengan kupon profit.</div><div class="dict-ex">Ex: Membeli SBN (Surat Berharga Negara) seri ORI untuk mendapat imbalan tiap bulan.</div></div>
+                <div class="dict-item"><div class="dict-term">Saham Blue Chip <span>Utama</span></div><div class="dict-def">Saham papan atas perusahaan besar dengan reputasi bisnis kokoh keuangan sehat.</div><div class="dict-ex">Ex: Saham Bank BCA (BBCA) atau Telkom Indonesia (TLKM).</div></div>
+                <div class="dict-item"><div class="dict-term">Dividen <span>Bagi Hasil</span></div><div class="dict-def">Bagian laba bersih perusahaan yang resmi dibagikan berkala kepada para pemegang saham.</div><div class="dict-ex">Ex: Menerima transfer tunai cash dari emiten saham X senilai Rp50 per lembar saham.</div></div>
+                <div class="dict-item"><div class="dict-term">IPO <span>Go Public</span></div><div class="dict-def">Initial Public Offering, momen pertama kali perusahaan menjual sahamnya ke masyarakat luas.</div><div class="dict-ex">Ex: Startup teknologi X resmi masuk bursa sehingga sahamnya bisa dibeli publik lewat aplikasi.</div></div>
+                <div class="dict-item"><div class="dict-term">Diversifikasi <span>Pencar Risiko</span></div><div class="dict-def">Strategi memecah modal ke berbagai instrumen berbeda demi meminimalkan kerugian total.</div><div class="dict-ex">Ex: Tidak menaruh semua modal di satu koin, melainkan dibagi ke emas dan reksadana.</div></div>
+                <div class="dict-item"><div class="dict-term">Bear Market <span>Siklus Drop</span></div><div class="dict-def">Periode jangka panjang di mana harga mayoritas aset investasi kompak amblas berjamaah.</div><div class="dict-ex">Ex: Siklus tahunan kripto di mana harga Bitcoin anjlok berbulan-bulan sebelum recovery.</div></div>
+                <div class="dict-item"><div class="dict-term">Modern Portfolio Theory <span>MPT</span></div><div class="dict-def">Teori mengoptimalkan return dengan risiko terendah lewat diversifikasi aset berkorelasi negatif.</div><div class="dict-ex">Ex: Menggabungkan aset saham agresif dengan obligasi defensif untuk meredam syok pasar.</div></div>
+                <div class="dict-item"><div class="dict-term">Value Investing <span>Graham Style</span></div><div class="dict-def">Strategi berburu saham salah harga yang diperdagangkan jauh di bawah nilai intrinsik aslinya.</div><div class="dict-ex">Ex: Membeli saham sektor komoditas yang labanya melonjak tapi rasio valuasinya masih sangat murah.</div></div>
+                <div class="dict-item"><div class="dict-term">Growth Investing <span>Aset Ekspansif</span></div><div class="dict-def">Fokus investasi pada saham perusahaan berkembang pesat yang labanya ditahan penuh untuk ekspansi.</div><div class="dict-ex">Ex: Mengoleksi saham emiten artificial intelligence pendatang baru yang valuasinya meroket tajkan.</div></div>
+                <div class="dict-item"><div class="dict-term">Efficient Market Hypothesis <span>EMH</span></div><div class="dict-def">Teori ekonomi yang menyatakan bahwa seluruh informasi publik sudah langsung tercermin di harga pasar.</div><div class="dict-ex">Ex: Menurut EMH, mustahil mengalahkan performa pasar secara konsisten jangka panjang dengan analisis biasa.</div></div>
+            </div>
+
+            <div class="dict-category-title"><i class="fa-solid fa-earth-asia" style="color:#f59e0b;"></i> 4.Makro Ekonomi &   Korporasi</div>
+            <div class="dict-grid">
+                <div class="dict-item"><div class="dict-term">GDP <span>Produksi Domestik</span></div><div class="dict-def">Gross Domestic Product, total nilai produksi barang dan jasa sebuah negara dalam setahun.</div><div class="dict-ex">Ex: GDP Indonesia naik mencerminkan aktivitas industri dalam negeri tumbuh subur.</div></div>
+                <div class="dict-item"><div class="dict-term">Resesi <span>Krisis</span></div><div class="dict-def">Kemunduran ekonomi di mana GDP negara minus berturut-turut selama minimal dua kuartal.</div><div class="dict-ex">Ex: Pabrik tutup massal, daya beli lesu, dan tingkat pengangguran melonjak tinggi.</div></div>
+                <div class="dict-item"><div class="dict-term">Suku Bunga <span>BI Rate</span></div><div class="dict-def">Biaya pinjaman atau imbal hasil tabungan yang ditentukan bank sentral selaku pengendali roda uang.</div><div class="dict-ex">Ex: Bank Indonesia menaikkan suku bunga untuk mengerem laju inflasi rupiah yang terlalu tinggi.</div></div>
+                <div class="dict-item"><div class="dict-term">Stagflasi <span>Buruk</span></div><div class="dict-def">Kondisi berbahaya di mana ekonomi melambat stagnan namun harga barang melonjak mahal.</div><div class="dict-ex">Ex: Banyak PHK massal terjadi tapi di waktu bersamaan harga sembako meroket gila-gilaan.</div></div>
+                <div class="dict-item"><div class="dict-term">Aset Alokasi <span>Porsi</span></div><div class="dict-def">Formulasi penentuan porsi dana modal ke berbagai kategori instrumen investasi.</div><div class="dict-ex">Ex: Menyusun strategi portofolio: 50% aset berisiko rendah, 50% aset berisiko tinggi.</div></div>
+                <div class="dict-item"><div class="dict-term">Capital <span>Modal</span></div><div class="dict-def">Kekayaan berupa uang tunai atau aset riil yang dipakai memutar roda usaha baru.</div><div class="dict-ex">Ex: Mempersiapkan modal awal Rp5jt tunai untuk membeli bahan kain baku konveksi.</div></div>
+                <div class="dict-item"><div class="dict-term">Komoditas <span>Bahan Mentah</span></div><div class="dict-def">Barang dagangan mentah utama yang dapat diperjualbelikan secara global di pasar internasional.</div><div class="dict-ex">Ex: Minyak bumi, batu bara, nikel, kelapa sawit, hingga emas murni.</div></div>
+                <div class="dict-item"><div class="dict-term">OJK <span>Regulator</span></div><div class="dict-def">Otoritas Jasa Keuangan, lembaga resmi negara pengawas seluruh aktivitas keuangan legal di Indonesia.</div><div class="dict-ex">Ex: Memastikan aplikasi investasi yang kita pakai sudah terdaftar resmi and berizin OJK.</div></div>
+                <div class="dict-item"><div class="dict-term">Emiten <span>Perusahaan Tbk</span></div><div class="dict-def">Sebutkan bagi perusahaan swasta/BUMN yang menerbitkan saham komersial di bursa efek.</div><div class="dict-ex">Ex: PT Telkom Indonesia adalah salah satu emiten raksasa di Bursa Efek Indonesia.</div></div>
+                <div class="dict-item"><div class="dict-term">Portofolio <span>Rapor Aset</span></div><div class="dict-def">Kumpulan total gabungan instrumen finansial yang dimiliki seorang investor saat ini.</div><div class="dict-ex">Ex: Isi portofolio Fahri terdiri dari 3 gram emas, 2 reksadana, dan simpanan kas tunai.</div></div>
+                <div class="dict-item"><div class="dict-term">Rasio Solvabilitas <span>Utang Bisnis</span></div><div class="dict-def">Kemampuan finansial sebuah perusahaan untuk melunasi seluruh total utang jangka panjangnya.</div><div class="dict-ex">Ex: Investor mengecek rasio solvabilitas sebelum berani membeli saham perusahaan manufaktur.</div></div>
+                <div class="dict-item"><div class="dict-term">Dollar Cost Averaging <span>Rutin</span></div><div class="dict-def">Strategi investasi konsisten mencicil beli aset dalam jumlah nominal sama setiap bulan tanpa peduli harga.</div><div class="dict-ex">Ex: Rutin menyisihkan uang Rp200rb per tanggal 1 untuk beli reksadana secara disiplin.</div></div>
+                <div class="dict-item"><div class="dict-term">Fiscal vs Monetary <span>Kebijakan Dua Arah</span></div><div class="dict-def">Fiscal dikontrol pemerintah (pajak/belanja), sedangkan Monetary dipegang bank sentral (suku bunga).</div><div class="dict-ex">Ex: Kebijakan moneter menaikkan suku bunga diimbangi fiskal pemotongan pajak UMKM.</div></div>
+                <div class="dict-item"><div class="dict-term">Quantitative Easing <span>Cetak Likuiditas</span></div><div class="dict-def">Aksi bank sentral membeli aset keuangan besar-besaran untuk menyuntikkan likuiditas instan ke pasar.</div><div class="dict-ex">Ex: Bank sentral AS menyuntikkan dana triliunan Dolar saat krisis finansial global agar ekonomi tidak macet.</div></div>
+                <div class="dict-item"><div class="dict-term">The Debt Cycle <span>Teori Dalio</span></div><div class="dict-def">Siklus utang periodik jangka pendek (7-10 tahun) dan jangka panjang (75-100 tahun) penggerak ekonomi makro.</div><div class="dict-ex">Ex: Memetakan posisi siklus utang negara untuk memprediksi datangnya badai resesi struktural.</div></div>
+                <div class="dict-item"><div class="dict-term">Hiperinflasi <span>Kerusakan Rupiah</span></div><div class="dict-def">Kondisi inflasi ekstrem tak terkendali di mana nilai mata uang jatuh runtuh akibat cetak uang massal.</div><div class="dict-ex">Ex: Krisis moneter parah di mana harga makanan pokok naik berkali-kali lipat dalam hitungan jam.</div></div>
+                <div class="dict-item"><div class="dict-term">Yield Curve Inversion <span>Indikator Resesi</span></div><div class="dict-def">Kondisi obligasi jangka pendek menghasilkan bunga lebih tinggi dibanding obligasi jangka panjang.</div><div class="dict-ex">Ex: Surat utang 2 tahun bunganya melebihi surat utang 10 tahun, penanda kuat resesi esok hari.</div></div>
+            </div>
+
+            <div class="dict-category-title"><i class="fa-solid fa-calculator" style="color:#a78bfa;"></i> 5.Akuntansi Korporasi & Valuasi Saham</div>
+            <div class="dict-grid">
+                <div class="dict-item"><div class="dict-term">Neraca Keuangan <span>Balance Sheet</span></div><div class="dict-def">Laporan finansial sistematis yang menyajikan posisi aset, kewajiban (liabilitas), dan modal ekuitas.</div><div class="dict-ex">Ex: Rumus dasar akuntansi penyeimbang keuangan: Aset = Liabilitas + Ekuitas.</div></div>
+                <div class="dict-item"><div class="dict-term">Laporan Laba Rugi <span>Income Statement</span></div><div class="dict-def">Rangkuman kinerja bisnis yang mencatat total pendapatan dikurangi seluruh pengeluaran operasional.</div><div class="dict-ex">Ex: Menghitung laba kotor, margin EBITDA, hingga laba bersih (Net Profit) akhir tahun.</div></div>
+                <div class="dict-item"><div class="dict-term">Laporan Arus Kas <span>Statement of Cash Flows</span></div><div class="dict-def">Arus kas keluar masuk riil yang dipisahkan ke 3 segmen: Operasional, Investasi, dan Pendanaan.</div><div class="dict-ex">Ex: Perusahaan membukukan profit semu, namun arus kas operasional minus karena piutang macet.</div></div>
+                <div class="dict-item"><div class="dict-term">Price to Earnings (P/E Ratio) <span>Valuasi</span></div><div class="dict-def">Metrik pembanding harga saham saat ini dengan laba per lembar saham tahunan (EPS).</div><div class="dict-ex">Ex: P/E di bawah 10x untuk sektor industri stabil sering dianggap harga saham murah (undervalued).</div></div>
+                <div class="dict-item"><div class="dict-term">Price to Book Value (PBV) <span>Harga Wajar</span></div><div class="dict-def">Rasio untuk mengukur harga pasar saham terhadap nilai buku ekuitas bersih perusahaan.</div><div class="dict-ex">Ex: Saham perbankan besar dengan PBV mendekati 1x tergolong harga murah meriah.</div></div>
+                <div class="dict-item"><div class="dict-term">Return on Equity (ROE) <span>Efisiensi Modal</span></div><div class="dict-def">Persentase kemampuan manajemen mengonversi modal pemegang saham menjadi laba bersih untung.</div><div class="dict-ex">Ex: ROE 20% menandakan setiap Rp1.000 modal internal sukses menghasilkan keuntungan Rp200.</div></div>
+                <div class="dict-item"><div class="dict-term">EBITDA <span>Laba Inti</span></div><div class="dict-def">Earnings Before Interest, Taxes, Depreciation, and Amortization. Laba bersih operasional sebelum variabel non-kas.</div><div class="dict-ex">Ex: Dipakai membandingkan profitabilitas antar startup teknologi yang punya beban modal besar.</div></div>
+                <div class="dict-item"><div class="dict-term">Free Cash Flow (FCF) <span>Kas Bebas</span></div><div class="dict-def">Sisa dana tunai operasional murni setelah dikurangi belanja modal ekspansi (CapEx).</div><div class="dict-ex">Ex: FCF jumbo menandakan emiten sangat sehat dan siap membagikan dividen tunai besar.</div></div>
+                <div class="dict-item"><div class="dict-term">Goodwill <span>Aset Non-Fisik</span></div><div class="dict-def">Nilai premium tidak berwujud akibat reputasi merek, hak paten, atau akuisisi di atas harga pasar.</div><div class="dict-ex">Ex: Brand apparel dibeli mahal karena nama besarnya di komunitas skena, bukan karena nilai kainnya.</div></div>
+                <div class="dict-item"><div class="dict-term">Working Capital <span>Modal Kerja</span></div><div class="dict-def">Selisih antara aset lancar dengan kewajiban jangka pendek untuk mendanai operasional harian.</div><div class="dict-ex">Ex: Kas, inventori, dan piutang dagang dikurangi utang supplier vendor yang jatuh tempo segera.</div></div>
+                <div class="dict-item"><div class="dict-term">Bootstrapping vs VC <span>Pendanaan Awal</span></div><div class="dict-def">Membangun bisnis mandiri dari modal profit operasional vs suntikan Venture Capital luar.</div><div class="dict-ex">Ex: Distro lokal tumbuh pelan via bootstrap modal sendiri daripada jual saham ke investor ventura.</div></div>
+                <div class="dict-item"><div class="dict-term">Burn Rate & Runway <span>Nafas Startup</span></div><div class="dict-def">Kecepatan pembakaran modal kas bulanan dan sisa waktu bertahan sebelum kehabisan modal total.</div><div class="dict-ex">Ex: Sisa kas Rp500jt dengan burn rate Rp50jt/bulan mengonfirmasi runway bisnis tinggal 10 bulan lagi.</div></div>
+                <div class="dict-item"><div class="dict-term">Unit Economics <span>Metrik Kelayakan</span></div><div class="dict-def">Perhitungan kelayakan model bisnis berdasar rasio Customer Acquisition Cost (CAC) vs Lifetime Value (LTV).</div><div class="dict-ex">Ex: Memastikan biaya iklan untuk gaet 1 pembeli kaos lebih murah dibanding profit total yang dibelanjakan pembeli itu.</div></div>
+                <div class="dict-item"><div class="dict-term">Exit Strategy <span>Gerbang Likuidasi</span></div><div class="dict-def">Rencana matang pemilik bisnis/investor awal untuk mencairkan kepemilikan sahamnya menjadi cash riil.</div><div class="dict-ex">Ex: Menargetkan akuisisi oleh korporasi ritel konglomerat internasional sebagai skema exit bisnis.</div></div>
+            </div>
+
+            <div class="dict-category-title"><i class="fa-solid fa-shield-halved" style="color:#ec4899;"></i> 6.Derivatif & Struktur Manajemen Risiko</div>
+            <div class="dict-grid">
+                <div class="dict-item"><div class="dict-term">Hedging <span>Lindung Nilai</span></div><div class="dict-def">Strategi manajemen risiko membatasi kerugian aset utama dengan mengambil posisi kontra di instrumen lain.</div><div class="dict-ex">Ex: Importir pakaian beli kontrak berjangka dolar untuk amankan modal dari pelemahan Rupiah.</div></div>
+                <div class="dict-item"><div class="dict-term">Opsi Saham <span>Options</span></div><div class="dict-def">Kontrak derivatif yang memberikan hak (bukan kewajiban) untuk membeli (Call) atau menjual (Put) aset.</div><div class="dict-ex">Ex: Membeli Call Option saham teknologi seharga kontrak premium murah demi spekulasi harga.</div></div>
+                <div class="dict-item"><div class="dict-term">Futures Contract <span>Kontrak Berjangka</span></div><div class="dict-def">Perjanjian mengikat legal untuk membeli atau menjual komoditas/aset pada harga tetap di masa depan.</div><div class="dict-ex">Ex: Pabrik kopi mengunci harga beli biji kopi 6 bulan ke depan lewat bursa berjangka global.</div></div>
+                <div class="dict-item"><div class="dict-term">Leverage <span>Daya Ungkit</span></div><div class="dict-def">Penggunaan dana pinjaman broker untuk memperbesar daya beli margin transaksi trading.</div><div class="dict-ex">Ex: Leverage 1:100 memungkinkan modal Rp100rb melakukan nilai trading setara Rp10.000.000.</div></div>
+                <div class="dict-item"><div class="dict-term">Margin Call <span>Peringatan Likuidasi</span></div><div class="dict-def">Sistem peringatan ketat otomatis dari broker karena modal jaminan trading kritis menyusut akibat floating loss.</div><div class="dict-ex">Ex: Terpaksa top up dana instan atau posisi trading crypto ditutup paksa rugi total oleh sistem.</div></div>
+                <div class="dict-item"><div class="dict-term">Liquidation Value <span>Nilai Bangkrut</span></div><div class="dict-def">Nilai sisa kas riil jika seluruh aset fisik perusahaan disita dan dijual untuk lunasi utang darurat.</div><div class="dict-ex">Ex: Menghitung skenario terburuk jika emiten ritel fashion gulung tikar akibat kalah saing.</div></div>
+                <div class="dict-item"><div class="dict-term">Arbitrage <span>Eksploitasi Selisih</span></div><div class="dict-def">Strategi memanen profit instan bebas risiko dengan membeli di pasar murah dan menjual di pasar mahal serentak.</div><div class="dict-ex">Ex: Beli Bitcoin di exchange pasar lokal A harga murah, langsung transfer jual ke exchange B yang mahal.</div></div>
+                <div class="dict-item"><div class="dict-term">Underlying Asset <span>Aset Acuan</span></div><div class="dict-def">Aset finansial riil dasar yang menjadi landasan nilai pergerakan instrumen turunan derivatif.</div><div class="dict-ex">Ex: Emas fisik adalah underlying asset dari reksadana emas digital and kontrak opsi emas.</div></div>
+                <div class="dict-item"><div class="dict-term">Capital Preservation <span>Proteksi Pokok</span></div><div class="dict-def">Prinsip dasar mengutamakan keamanan modal inti agar tidak berkurang sedikit pun dari ancaman kerugian pasar.</div><div class="dict-ex">Ex: Mengalihkan aset ke instrumen reksadana pasar uang ketika indikator makro mendeteksi gejolak perang dagang.</div></div>
+                <div class="dict-item"><div class="dict-term">The 3-Tier Emergency Fund <span>Lapis Siaga</span></div><div class="dict-def">Pembagian dana darurat ke tiga tingkat: kas fisik (sangat likuid), bank digital (likuid), reksadana (moderat).</div><div class="dict-ex">Ex: Memegang cash Rp1jt di dompet, Rp5jt di e-wallet/bank, dan sisa Rp20jt di reksadana pasar uang fleksibel.</div></div>
+                <div class="dict-item"><div class="dict-term">Insurance Optimization <span>Efisiensi Polis</span></div><div class="dict-def">Strategi memisahkan proteksi murni asuransi kesehatan/jiwa dari jebakan produk unit link investasi palsu.</div><div class="dict-ex">Ex: Memilih asuransi jiwa berjangka (Term Life) premi murah, sisa uang modal diputar sendiri di pasar reksadana.</div></div>
+                <div class="dict-item"><div class="dict-term">Asset Allocation Rebalancing <span>Tala Portofolio</span></div><div class="dict-def">Menyetel ulang porsi kepemilikan aset investasi secara berkala kembali ke rasio target profil risiko awal.</div><div class="dict-ex">Ex: Menjual sebagian profit saham yang melonjak untuk dibelikan obligasi agar porsi portofolio tetap 50:50.</div></div>
+            </div>
+
+            <div class="dict-category-title"><i class="fa-solid fa-building-columns" style="color:#34d399;"></i> 7.Sistem Perpajakan & Perencanaan Fiskal</div>
+            <div class="dict-grid">
+                <div class="dict-item"><div class="dict-term">Pajak Progresif <span>Tarif Berjenjang</span></div><div class="dict-def">Sistem persentase tarif pajak yang bergerak makin melonjak tinggi seiring besarnya basis objek pajak.</div><div class="dict-ex">Ex: Tarif PPh pribadi di Indonesia naik berjenjang mulai dari 5%, 15%, 25%, hingga 35% sesuai kurva gaji.</div></div>
+                <div class="dict-item"><div class="dict-term">Tax Avoidance <span>Penghindaran Legal</span></div><div class="dict-def">Strategi legal meminimalkan beban setoran pajak memanfaatkan celah kosong (loophole) undang-undang resmi.</div><div class="dict-ex">Ex: Mengalihkan bonus tunai langsung menjadi tunjangan asuransi kesehatan atau aset operasional.</div></div>
+                <div class="dict-item"><div class="dict-term">Tax Evasion <span>Penggelapan Ilegal</span></div><div class="dict-def">Tindakan melanggar hukum pidana dengan memalsukan atau menyembunyikan data harta demi tidak bayar pajak.</div><div class="dict-ex">Ex: Menyembunyikan rekening bank luar negeri and omzet bisnis streetwear asli dari laporan SPT Tahunan.</div></div>
+                <div class="dict-item"><div class="dict-term">PTKP <span>Batas Minimum Pajak</span></div><div class="dict-def">Penghasilan Tidak Kena Pajak. Batas nominal pendapatan bulanan/tahunan yang dibebaskan dari PPh.</div><div class="dict-ex">Ex: Pekerja single dengan upah di bawah Rp4.500.000 sebulan statusnya nihil alias bebas beban PPh 21.</div></div>
+                <div class="dict-item"><div class="dict-term">Capital Gains Tax <span>Pajak Investasi</span></div><div class="dict-def">Pajak khusus yang dikenakan atas margin keuntungan bersih hasil penjualan aset investasi modal.</div><div class="dict-ex">Ex: Potongan pajak final otomatis 0.1% saat mengeksekusi penjualan saham di Bursa Efek Indonesia.</div></div>
+                <div class="dict-item"><div class="dict-term">Fiskal Ekspansif <span>Stimulus Negara</span></div><div class="dict-def">Kebijakan pemerintah menaikkan belanja proyek and pangkas pajak untuk pompa gairah ekonomi lesu.</div><div class="dict-ex">Ex: Negara membangun tol massal and subsidi UMKM secara jor-joran agar daya beli masyarakat naik.</div></div>
+                <div class="dict-item"><div class="dict-term">Corporate Tax <span>PPh Badan</span></div><div class="dict-def">Pajak penghasilan atas keuntungan bersih operasional tahunan yang wajib disetor oleh badan usaha/PT.</div><div class="dict-ex">Ex: Startup brand clothing menyisihkan tarif flat 22% dari total profit bersih setahun untuk kas negara.</div></div>
+            </div>
+
+            <div class="dict-category-title"><i class="fa-solid fa-brain" style="color:#2563eb;"></i> 8.Ekonomi Perilaku & Siklus Psikologi Pasar</div>
+            <div class="dict-grid">
+                <div class="dict-item"><div class="dict-term">Loss Aversion <span>Takut Rugi</span></div><div class="dict-def">Kecenderungan psikologis di mana rasa sakit akibat merugi jauh lebih membekas daripada kebahagiaan profit.</div><div class="dict-ex">Ex: Investor menolak cut loss koin yang hancur karena tidak sanggup melihat kenyataan modal berkurang.</div></div>
+                <div class="dict-item"><div class="dict-term">Anchoring Bias <span>Terpaku Masa Lalu</span></div><div class="dict-def">Kondisi psikologis yang terlalu berpatokan pada harga historis pertama tanpa melihat fundamental saat ini.</div><div class="dict-ex">Ex: Nekat beli saham retail di harga Rp2.000 hanya karena harga puncaknya dulu pernah menyentuh Rp10.000.</div></div>
+                <div class="dict-item"><div class="dict-term">Sunk Cost Fallacy <span>Dilema Modal</span></div><div class="dict-def">Terus menyuntikkan modal dana ke dalam bisnis hancur atau aset amblas hanya karena telanjur rugi banyak.</div><div class="dict-ex">Ex: Terus membakar uang iklan di outlet distro sepi yang arah tren pasarnya sudah mati total.</div></div>
+                <div class="dict-item"><div class="dict-term">Confirmation Bias <span>Analisis Sepihak</span></div><div class="dict-def">Hanya mencari berita/opini positif yang mendukung asetnya and menutup mata dari fakta kejatuhan fundamental.</div><div class="dict-ex">Ex: Mencari grup komunitas pemuja koin meme untuk menenangkan diri saat harganya anjlok 90%.</div></div>
+                <div class="dict-item"><div class="dict-term">Mental Accounting <span>Pilah Uang Semu</span></div><div class="dict-def">Kebiasaan memisahkan nilai uang secara berbeda tergantung dari mana asal usul sumber dana didapat.</div><div class="dict-ex">Ex: Uang gaji dihemat sangat ketat, sedangkan uang menang judi/giveaway dihamburkan instan untuk konsumtif.</div></div>
+                <div class="dict-item"><div class="dict-term">Market Euphoria <span>Puncak Optimisme</span></div><div class="dict-def">Fase psikologis massa di mana pasar terlalu optimis gila-gilaan hingga harga aset dinilai overvalued ekstrim.</div><div class="dict-ex">Ex: Semua orang mendadak bicara investasi crypto, supir ojol hingga artis antre beli, pertanda pucuk gelembung bubble.</div></div>
+                <div class="dict-item"><div class="dict-term">Capitulation <span>Pasrah Massal</span></div><div class="dict-def">Titik jenuh terdalam di mana investor retail menyerah serentak and menjual rugi massal asetnya karena frustrasi.</div><div class="dict-ex">Ex: Saat grafik bursa modal merah darah berhari-hari, retail jualan rugi, bandar/whale masuk borong murah.</div></div>
+            </div>
+        </div>
+
+        <div id="pane-chart" class="tab-pane">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold mb-3" style="font-size: 2.4rem; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Trading & Eksekusi Pasar</h1>
+                <p class="text-muted small" style="max-width: 650px; margin: 0 auto;">Manfaatkan volatilitas harga jangka pendek menggunakan panduan pola sinyal visual.</p>
+            </div>
+
+            <div class="card">
+                <div class="edu-section">
+                    <h3>💡 Teori Dasar Trading & Candlestick</h3>
+                    <p>Trading adalah aktivitas spekulasi jual-beli aset (crypto/saham) dalam waktu singkat demi keuntungan instan. Indikator utamanya adalah <strong>Candlestick</strong>, grafik batangan penunjuk fluktuasi harga dalam rentang waktu tertentu. Hijau bermakna harga naik (*Bullish*), Merah bermakna harga turun (*Bearish*).</p>
+                    <div class="case-study">
+                        <strong>Contoh Nyata Candlestick:</strong> Sumbu atas adalah titik harga tertinggi yang sempat dicapai pasar, badan kotak tebal adalah harga pembukaan/penutupan realisasi, and sumbu bawah menunjukkan batas harga terendah sebelum membalas naik.
+                    </div>
+                </div>
+
+                <div class="tradingview-box">
+                    <div class="tv-header">
+                        <div class="tv-market-info">
+                            <span class="tv-dot" id="live-dot-indicator"></span>
+                            <span style="font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px;">CRYPTO / IDR - LIVE TIMELINE</span>
+                        </div>
+                        <span id="tv-trend-badge" style="font-size: 0.75rem; font-weight: 800; padding: 6px 12px; border-radius: 6px;">TRENDING</span>
+                    </div>
+                    <div class="chart-timeline-viewport">
+                        <div class="chart-grid-lines"><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div><div class="grid-line"></div></div>
+                        <div class="candle-node"><span class="signal-badge badge-sell-signal" id="sig-c1">Sell Zone</span><div class="timeline-wick"><div class="timeline-body" id="b-c1"></div></div><span class="candle-time-lbl">09:00</span></div>
+                        <div class="candle-node"><span class="signal-badge" id="sig-c2"></span><div class="timeline-wick"><div class="timeline-body" id="b-c2"></div></div><span class="candle-time-lbl">10:00</span></div>
+                        <div class="candle-node"><span class="signal-badge" id="sig-c3"></span><div class="timeline-wick"><div class="timeline-body" id="b-c3"></div></div><span class="candle-time-lbl">11:00</span></div>
+                        <div class="candle-node"><span class="signal-badge" id="sig-c4"></span><div class="timeline-wick"><div class="timeline-body" id="b-c4"></div></div><span class="candle-time-lbl">12:00</span></div>
+                        <div class="candle-node"><span class="signal-badge" id="sig-c5"></span><div class="timeline-wick"><div class="timeline-body" id="b-c5"></div></div><span class="candle-time-lbl">13:00</span></div>
+                        <div class="candle-node"><span class="signal-badge badge-buy-signal" id="sig-c6">Buy Zone</span><div class="timeline-wick"><div class="timeline-body" id="b-c6"></div></div><span class="candle-time-lbl">14:00</span></div>
+                    </div>
+                    <div class="trend-control-panel">
+                        <button class="btn-trend" id="btn-trend-up" onclick="renderMarketTrend('uptrend')"><i class="fa-solid fa-arrow-trend-up"></i> Uptrend (Bullish)</button>
+                        <button class="btn-trend" id="btn-trend-down" onclick="renderMarketTrend('downtrend')"><i class="fa-solid fa-arrow-trend-down"></i> Downtrend (Bearish)</button>
+                    </div>
+                </div>
+                <div style="background-color: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 20px; margin-top: 25px;">
+                    <h4 id="plan-title" class="fw-bold" style="font-size: 1rem; color:#ffffff;">Jadwal & Analisis Strategi Aksi</h4>
+                    <p id="plan-body" class="text-muted small" style="margin-top: 6px;">Memuat keputusan trading...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="pane-kas" class="tab-pane">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold mb-3" style="font-size: 2.4rem; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Tata Kelola Arus Kas</h1>
+                <p class="text-muted small" style="max-width: 650px; margin: 0 auto;">Membagi likuiditas otomatis dengan formula penganggaran berimbang.</p>
+            </div>
+            <div class="card">
+                <div class="edu-section" style="border-left-color: #10b981;">
+                    <h3>💡 Teori Alokasi 50/30/20 & Zakat</h3>
+                    <p>Metode budgeting terpopuler untuk menjaga arus kas agar tidak jebol. Pendapatan dibagi mutlak ke 3 pos utama: 50% Kebutuhan Pokok, 30% Keinginan, and 20% Investasi/Tabungan. Selain itu, jika harta bersih memenuhi kriteria nisab pembersihan diri wajib, disalurkan 2,5% untuk zakat maal.</p>
+                </div>
+
+                <div class="grid-calc">
+                    <div class="form-group">
+                        <div class="form-label-box"><span>Total Pemasukan Bersih:</span><span id="valGaji" style="color: #34d399; font-weight: 800;">Rp 5.000.000</span></div>
+                        <input type="range" id="slideGaji" min="1000000" max="50000000" step="500000" value="5000000" oninput="simulasiBudgeting()" class="range-slider">
+                    </div>
+                    <div class="budget-display-container">
+                        <div class="budget-box"><span class="budget-title">Primer (50%)</span><span id="txtPokok" class="budget-value">Rp 0</span></div>
+                        <div class="budget-box"><span class="budget-title">Gaya Hidup (30%)</span><span id="txtKeinginan" class="budget-value">Rp 0</span></div>
+                        <div class="budget-box"><span class="budget-title">Tabungan/Investasi (20%)</span><span id="txtInvestasiPos" class="budget-value">Rp 0</span></div>
+                    </div>
+                </div>
+                <div id="zakatBox" style="margin-top: 25px; padding: 16px 20px; border-radius: 12px; font-size: 0.9rem; display: flex; align-items: center; gap: 12px;">
+                    <i class="fa-solid fa-hand-holding-heart"></i><span id="zakatText">Kalkulasi zakat...</span>
+                </div>
+
+                <hr class="feature-divider">
+                <h4 class="fw-bold mb-2" style="font-size: 1.1rem; color: #ffffff;"><i class="fa-solid fa-calculator" style="color: #10b981; margin-right:6px;"></i> Sovereign Income Target Calculator</h4>
+                <p class="text-muted small mb-4">Masukkan biaya pengeluaran primer/pokok bulanan impian kamu di bawah, sistem akan menghitung berapa total gaji bersih ideal yang wajib kamu hasilkan menggunakan hukum 50%.</p>
+                <div class="input-inline-box">
+                    <input type="number" id="inputBiayaHidup" placeholder="Contoh: 3000000 (Tanpa Titik)" value="3000000">
+                    <button class="btn-functional" onclick="hitungTargetIncome()">Hitung Target Gaji</button>
+                </div>
+                <div class="alert-box-info" id="boxTargetIncome" style="background: rgba(15, 23, 42, 0.5); border-color: rgba(255,255,255,0.06); color: #f1f5f9; display: none;">
+                    Target Gaji Kamu: <strong id="txtTargetGaji" style="color: #60a5fa; font-size:1.1rem;">Rp 0</strong> (Alokasi Lain: Gaya Hidup <span id="txtTargetGaya" style="font-weight:600;">Rp 0</span>, Tabungan <span id="txtTargetTabungan" style="font-weight:600;">Rp 0</span>)
+                </div>
+            </div>
+        </div>
+
+        <div id="pane-reksa" class="tab-pane">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold mb-3" style="font-size: 2.4rem; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"> Reksadana</h1>
+                <p class="text-muted small" style="max-width: 650px; margin: 0 auto;">Manajemen portofolio reksadana otomatis berdasarkan profil risiko mitigasi.</p>
+            </div>
+            <div class="card">
+                <div class="edu-section" style="border-left-color: #06b6d4;">
+                    <h3>💡 Mengenal Reksadana & Cara Kerja</h3>
+                    <p>Reksadana adalah wadah mengumpulkan modal kolektif dari masyarakat untuk dikelola oleh Manajer Investasi (MI) profesional ke dalam instrumen pasar modal. Kita pecah portofolio menjadi tiga demi kenyamanan pertumbuhan modal:</p>
+                </div>
+
+                <div class="grid-calc">
+                    <div class="form-group">
+                        <div class="form-label-box"><span>Dana Siap Investasi:</span><span id="valDanaReksa" style="color:#60a5fa; font-weight:800;">Rp 2.000.000</span></div>
+                        <input type="range" id="slideDanaReksa" min="500000" max="50000000" step="500000" value="2000000" oninput="hitungReksadana()" class="range-slider">
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="budget-box" style="border-left: 4px solid #34d399; background: rgba(16, 185, 129, 0.04);"><span class="budget-title">Reksadana Pasar Uang (RPU) (40%)</span><span id="reksaRpu" class="budget-value">Rp 0</span></div>
+                        <div class="budget-box" style="border-left: 4px solid #fbbf24; background: rgba(245, 158, 11, 0.04);"><span class="budget-title">Reksadana Pendapatan Tetap (RDPT) (40%)</span><span id="reksaRdpt" class="budget-value">Rp 0</span></div>
+                        <div class="budget-box" style="border-left: 4px solid #f87171; background: rgba(239, 68, 68, 0.04);"><span class="budget-title">Reksadana Saham (RDS) (20%)</span><span id="reksaRds" class="budget-value">Rp 0</span></div>
+                    </div>
+                </div>
+
+                <hr class="feature-divider">
+                <h4 class="fw-bold mb-2" style="font-size: 1.1rem; color: #ffffff;"><i class="fa-solid fa-chart-line" style="color: #06b6d4; margin-right:6px;"></i> Wealth Projection Engine (Compound 10 Tahun)</h4>
+                <p class="text-muted small mb-4">Simulasikan pertumbuhan dana reksadana kamu di atas jika didiamkan selama 10 tahun dengan efek bunga majemuk (*compound interest*). Pilih rata-rata imbal hasil (*return*) per tahun:</p>
+                <div class="input-inline-box">
+                    <select id="selectReturnTahunan">
+                        <option value="0.05">Konservatif / Kalem (5% per tahun - Dominan RPU)</option>
+                        <option value="0.09" selected>Moderat / Seimbang (9% per tahun - Campuran RDPT)</option>
+                        <option value="0.14">Agresif / Skena (14% per tahun - Dominan RDS)</option>
+                    </select>
+                    <button class="btn-functional" style="background: linear-gradient(135deg, #06b6d4, #0891b2);" onclick="simulasiCompound10Tahun()">Hitung Proyeksi Kekayaan</button>
+                </div>
+                <div id="boxCompoundResult" style="display:none; overflow-x:auto; background: rgba(0,0,0,0.2); border-radius:16px; padding:10px; border:1px solid rgba(255,255,255,0.05);">
+                    <table class="projection-table">
+                        <thead>
+                            <tr>
+                                <th>Tahun Ke-</th>
+                                <th>Modal Awal</th>
+                                <th>Estimasi Profit Keuntungan</th>
+                                <th>Total Saldo Akhir Aset</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBodyCompound"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="pane-invest" class="tab-pane">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold mb-3" style="font-size: 2.4rem; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Katalog Investasi Fisik & Bisnis</h1>
+                <p class="text-muted small" style="max-width: 650px; margin: 0 auto;"> instrumen jangka panjang untuk melawan inflasi.</p>
+            </div>
+
+            <div class="card mb-4" style="background: rgba(245, 158, 11, 0.02); border-color: rgba(245, 158, 11, 0.1);">
+                <div class="edu-section" style="border-left-color: #f59e0b; margin-bottom: 0; background:none;">
+                    <h3>💡 Hakikat Investasi Jangka Panjang</h3>
+                    <p>Berbeda dengan trading yang mengejar profit harian, investasi bertujuan menanam aset berharga yang nilainya bertumbuh tangguh di masa depan atau menghasilkan dividen pasif berulang dalam hitungan tahun.</p>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon-box bg-s-light"><i class="fa-solid fa-coins"></i></div>
+                    <h4 class="fw-bold mb-2" style="color:#ffffff;">Logam Mulia (Emas)</h4>
+                    <p class="text-muted small mb-4">Aset perlindungan nilai murni. Kebal krisis makro.</p>
+                    <div class="case-study mb-3" style="font-size:0.78rem;">
+                        <strong>Contoh:</strong> Membeli emas batangan ANTAM/UBS disimpan di brankas pribadi minimal 5 tahun.
+                    </div>
+                    <span style="font-size: 10px; font-weight:800; color:#34d399; background: rgba(16,185,129,0.1); padding: 5px 10px; border-radius: 6px; border:1px solid rgba(16,185,129,0.15);">RISIKO: VERY LOW</span>
+                </div>
+                <div class="card">
+                    <div class="icon-box bg-p-light"><i class="fa-solid fa-arrow-up-right-dots"></i></div>
+                    <h4 class="fw-bold mb-2" style="color:#ffffff;">Saham Blue Chip</h4>
+                    <p class="text-muted small mb-4">Memiliki lembar kepemilikan bisnis perusahaan besar nasional.</p>
+                    <div class="case-study mb-3" style="font-size:0.78rem;">
+                        <strong>Contoh:</strong> Membeli saham BBCA/TLKM and membiarkannya menghasilkan dividen tunai tiap tahun.
+                    </div>
+                    <span style="font-size: 10px; font-weight:800; color:#f87171; background: rgba(239,68,68,0.1); padding: 5px 10px; border-radius: 6px; border:1px solid rgba(239,68,68,0.15);">RISIKO: HIGH</span>
+                </div>
+                <div class="card">
+                    <div class="icon-box bg-w-light"><i class="fa-solid fa-handshake"></i></div>
+                    <h4 class="fw-bold mb-2" style="color:#ffffff;">P2P Bisnis / UMKM</h4>
+                    <p class="text-muted small mb-4">Pendanaan gotong royong proyek modal komersial usaha lokal.</p>
+                    <div class="case-study mb-3" style="font-size:0.78rem;">
+                        <strong>Contoh:</strong> Meminjami modal ekspansi distro/clothing skena lokal via platform berizin OJK.
+                    </div>
+                    <span style="font-size: 10px; font-weight:800; color:#fbbf24; background: rgba(245,158,11,0.1); padding: 5px 10px; border-radius: 6px; border:1px solid rgba(245,158,11,0.15);">RISIKO: MEDIUM</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="pane-darurat" class="tab-pane">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold mb-3" style="font-size: 2.4rem; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Matriks Amunisi Dana Darurat</h1>
+                <p class="text-muted small" style="max-width: 650px; margin: 0 auto;">Proteksi keamanan pertama dari badai ketidak pastian hidup.</p>
+            </div>
+            <div class="card">
+                <div class="edu-section" style="border-left-color: #ef4444;">
+                    <h3>💡 Mengapa Harus Ada Dana Darurat?</h3>
+                    <p>Dana Darurat (Emergency Fund) Adenan uang kas terpisah yang sama sekali tidak boleh diutak-atik kecuali dalam kondisi krisis tak terduga (misal: PHK, musibah kesehatan berat, kerusakan alat kerja utama).</p>
+                </div>
+
+                <div class="grid-calc">
+                    <div class="card" style="margin-bottom:0; padding:24px; background: rgba(0,0,0,0.15);">
+                        <div class="form-group">
+                            <label class="form-label-box">Pengeluaran Bulanan Pokok:</label>
+                            <select id="selectPengeluaranDarurat" onchange="hitungDanaDarurat()" class="select-custom">
+                                <option value="2000000">Rp 2.000.000 / bulan</option>
+                                <option value="4000000" selected>Rp 4.000.000 / bulan</option>
+                                <option value="7000000">Rp 7.000.000 / bulan</option>
+                                <option value="12000000">Rp 12.000.000 / bulan</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label-box">Status Status & Tanggungan:</label>
+                            <select id="selectStatusTanggungan" onchange="hitungDanaDarurat()" class="select-custom">
+                                <option value="4">Single (Minimal 4x Pengeluaran)</option>
+                                <option value="6" selected>Menikah Tanpa Anak (Minimal 6x Pengeluaran)</option>
+                                <option value="9">Menikah + 1 Anak (Minimal 9x Pengeluaran)</option>
+                                <option value="12">Menikah + 2 Anak / Freelancer (Minimal 12x Pengeluaran)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="dark-card" style="min-height: 270px;">
+                        <div class="dark-header"><span class="small fw-bold" style="color:#06b6d4; letter-spacing:1px;"><i class="fa-solid fa-shield-halved"></i> EMERGENCY FUND TARGET</span></div>
+                        <div style="margin: 20px 0;">
+                            <span class="text-muted small d-block">Minimum Kas Wajib Siaga:</span>
+                            <h2 id="txtTotalDarurat" style="font-size: 2.4rem; font-weight:800; color:#fbbf24; margin-top:5px; text-shadow: 0 0 15px rgba(245,158,11,0.2);">Rp 0</h2>
+                        </div>
+                        <div class="alert-box-info" style="background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.05); color: #94a3b8; padding: 14px; font-size:0.82rem;">
+                            <i class="fa-solid fa-circle-info" style="color: #fbbf24; margin-right:8px;"></i> Simpan instrumen dana ini di tempat likuid aman tinggi.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pane-utang" class="tab-pane">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold mb-3" style="font-size: 2.4rem; letter-spacing: -0.5px; background: linear-gradient(to right, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Algoritma Debt Management & Cicilan</h1>
+                <p class="text-muted small" style="max-width: 650px; margin: 0 auto;">Kendali penuh batas cicilan aman demi kestabilan kesehatan sirkulasi kas.</p>
+            </div>
+            <div class="card">
+                <div class="edu-section" style="border-left-color: #7c3aed;">
+                    <h3>💡 Hukum Rasio Utang Sehat (Debt-to-Income)</h3>
+                    <p>Utang ibarat pisau bermata dua. Batas maksimal rasio utang/cicilan bulanan yang dinilai aman secara medis finansial adalah <strong>maksimal 30%</strong> dari pemasukan bersih bulanan.</p>
+                </div>
+
+                <div class="grid-calc">
+                    <div class="card" style="margin-bottom:0; padding:24px; background: rgba(0,0,0,0.15);">
+                        <div class="form-group">
+                            <div class="form-label-box"><span>Pemasukan Bersih Saat Ini:</span><span id="valGajiDebt" style="color:#60a5fa; font-weight:700;">Rp 5.000.000</span></div>
+                            <input type="range" id="slideGajiDebt" min="2000000" max="30000000" step="500000" value="5000000" oninput="hitungManajemenUtang()" class="range-slider">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <div class="form-label-box"><span>Total Cicilan Bulanan:</span><span id="valCicilanBulanan" style="color:#f87171; font-weight:700;">Rp 1.000.000</span></div>
+                            <input type="range" id="slideCicilanBulanan" min="0" max="15000000" step="100000" value="1000000" oninput="hitungManajemenUtang()" class="range-slider">
+                        </div>
+                    </div>
+                    <div class="dark-card" style="min-height: 270px;" id="debtCardColor">
+                        <div class="dark-header"><span class="small fw-bold" style="color:#fff; letter-spacing:0.5px;"><i class="fa-solid fa-calculator"></i> DEBT TO INCOME RATIO</span><span id="badgeDebtStatus" class="badge-risk">Aman</span></div>
+                        <div style="margin: 20px 0;">
+                            <span class="text-muted small">Rasio Beban Cicilan Anda:</span>
+                            <h2 id="txtRasioDebt" style="font-size: 2.6rem; font-weight:800; margin-top:5px;">0%</h2>
+                        </div>
+                        <p id="txtDebtAnalisis" class="small text-muted" style="color: #cbd5e1 !important;"></p>
+                    </div>
+                </div>
+
+                <hr class="feature-divider">
+                <h4 class="fw-bold mb-2" style="font-size: 1.1rem; color: #ffffff;"><i class="fa-solid fa-fire" style="color: #a78bfa; margin-right:6px;"></i> Debt Snowball Priority Planner</h4>
+                <p class="text-muted small mb-4">Punya lebih dari 1 pos cicilan? Input data bunga (%) & sisa tenor di bawah untuk memetakan strategi pelunasan prioritas agar bunga tidak makin mencekik.</p>
+                <div class="input-inline-box">
+                    <input type="number" id="inputDebtBunga" placeholder="Suku Bunga (% per tahun). Ex: 12" value="12">
+                    <input type="number" id="inputDebtTenor" placeholder="Sisa Tenor (Bulan). Ex: 12" value="12">
+                    <button class="btn-functional" style="background: linear-gradient(135deg, #7c3aed, #6d28d9); box-shadow: 0 4px 15px rgba(124, 58, 237, 0.2);" onclick="analisisPrioritasUtang()">Analisis Metode Salju</button>
+                </div>
+                <div class="alert-box-info" id="boxDebtSnowballResult" style="background: rgba(15, 23, 42, 0.5); border-color: rgba(255,255,255,0.06); color: #f1f5f9; display: none;">
+                    <i class="fa-solid fa-circle-nodes" style="color: #a78bfa; margin-right: 8px;"></i> Rekomendasi Sistem: <span id="txtDebtPriorityAction" class="fw-bold" style="color:#c084fc;"></span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <span class="fw-bold" style="font-size: 1.15rem; letter-spacing: -0.5px; color:#fff;">Fa<span style="color:#3b82f6;">BossID</span></span>
+            <p class="text-muted small" style="margin-top: 8px; color:#64748b;">&copy; 2026 Sovereign Financial Terminal. Fahri Edition.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- MODULAR DRAWER NAVIGATION SYSTEM ---
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        const paneButtons = ['nav-home', 'nav-chart', 'nav-kas', 'nav-reksa', 'nav-invest', 'nav-darurat', 'nav-utang'];
+        const panes = ['pane-home', 'pane-chart', 'pane-kas', 'pane-reksa', 'pane-invest', 'pane-darurat', 'pane-utang'];
+
+        function navigateTo(paneId) {
+            panes.forEach(p => document.getElementById(p).classList.remove('active'));
+            paneButtons.forEach(b => document.getElementById(b).classList.remove('active'));
+
+            document.getElementById('pane-' + paneId).classList.add('active');
+            document.getElementById('nav-' + paneId).classList.add('active');
+
+            // Close menu if open
+            const sidebar = document.getElementById('sidebar');
+            if(sidebar.classList.contains('open')) {
+                toggleMenu();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- FORMATTER TOOLS ---
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
+        }
+
+        // --- MODULE 1: CHART TIMELINE ENGINE ---
+        function renderMarketTrend(trendMode) {
+            document.getElementById('btn-trend-up').className = "btn-trend";
+            document.getElementById('btn-trend-down').className = "btn-trend";
+            let badge = document.getElementById('tv-trend-badge');
+            let liveDot = document.getElementById('live-dot-indicator');
+            let planTitle = document.getElementById('plan-title');
+            let planBody = document.getElementById('plan-body');
+
+            ['sig-c1','sig-c2','sig-c3','sig-c4','sig-c5','sig-c6'].forEach(id => {
+                let el = document.getElementById(id); if(el) el.className = "signal-badge";
+            });
+
+            if (trendMode === 'uptrend') {
+                document.getElementById('btn-trend-up').classList.add('active-bullish');
+                badge.innerText = "BULLISH STAGE"; badge.style.color = "#34d399"; badge.style.backgroundColor = "rgba(16, 185, 129, 0.15)"; liveDot.style.backgroundColor = "#10b981";
+                setCandle('b-c1', '#ef4444', '30px', '75px'); setCandle('b-c2', '#10b981', '40px', '55px'); setCandle('b-c3', '#10b981', '35px', '40px'); setCandle('b-c4', '#ef4444', '20px', '40px'); setCandle('b-c5', '#10b981', '50px', '15px'); setCandle('b-c6', '#ef4444', '15px', '15px');
+                triggerSig('sig-c2', 'Buy Zone', 'badge-buy-signal'); triggerSig('sig-c5', 'Sell / TP', 'badge-sell-signal');
+                planTitle.innerText = "Rencana Aksi: Riding The Bullish Trend";
+                planBody.innerHTML = "Tren pasar terkonfirmasi menguat (*Higher High*). Area beli aman terbentuk di kisaran **Jam 10:00 (Candle 2)**. Lakukan pencairan keuntungan (*Take Profit*) bertahap di **Jam 13:00 (Candle 5)**.";
+            } else {
+                document.getElementById('btn-trend-down').classList.add('active-bearish');
+                badge.innerText = "BEARISH STAGE"; badge.style.color = "#f87171"; badge.style.backgroundColor = "rgba(239, 68, 68, 0.15)"; liveDot.style.backgroundColor = "#ef4444";
+                setCandle('b-c1', '#10b981', '30px', '15px'); setCandle('b-c2', '#ef4444', '50px', '25px'); setCandle('b-c3', '#ef4444', '40px', '65px'); setCandle('b-c4', '#10b981', '20px', '85px'); setCandle('b-c5', '#ef4444', '45px', '95px'); setCandle('b-c6', '#10b981', '15px', '125px');
+                triggerSig('sig-c1', 'Sell Alert', 'badge-sell-signal'); triggerSig('sig-c6', 'Speculative Buy', 'badge-buy-signal');
+                planTitle.innerText = "Rencana Aksi: Capital Protection Mode";
+                planBody.innerHTML = "Pasar berada di bawah kendali penuh beruang penjual (*seller*). Sinyal peringatan lepas aset keluar di **Jam 09:00 (Candle 1)**. Tetap tenang and tunggu konfirmasi pembalikan di **Jam 14:00 (Candle 6)**.";
+            }
+        }
+        function setCandle(id, c, h, t) { let el = document.getElementById(id); if(el){ el.style.backgroundColor = c; el.style.height = h; el.style.top = t; el.style.boxShadow = `0 0 10px ${c}`; } }
+        function triggerSig(id, l, b) { let el = document.getElementById(id); if(el){ el.innerText = l; el.className = `signal-badge ${b} show`; } }
+
+        // --- MODULE 2: BUDGETING & ZAKAT ENGINE ---
+        function simulasiBudgeting() {
+            let gaji = parseFloat(document.getElementById('slideGaji').value) || 0;
+            document.getElementById('valGaji').innerText = formatRupiah(gaji);
+            document.getElementById('txtPokok').innerText = formatRupiah(gaji * 0.5);
+            document.getElementById('txtKeinginan').innerText = formatRupiah(gaji * 0.3);
+            document.getElementById('txtInvestasiPos').innerText = formatRupiah(gaji * 0.2);
+
+            let zb = document.getElementById('zakatBox');
+            let zt = document.getElementById('zakatText');
+            if (gaji >= 6850000) {
+                zb.style.backgroundColor = "rgba(16, 185, 129, 0.1)"; zb.style.borderColor = "rgba(16, 185, 129, 0.2)"; zb.style.color = "#34d399";
+                zt.innerHTML = `Wajib zakat maal bulanan (2.5%): <strong style="color:#ffffff;">${formatRupiah(gaji * 0.025)}</strong>`;
+            } else {
+                zb.style.backgroundColor = "rgba(255, 255, 255, 0.02)"; zb.style.borderColor = "rgba(255, 255, 255, 0.05)"; zb.style.color = "#94a3b8";
+                zt.innerText = "Pendapatan bulanan belum mencapai batasan minimum Nisab Zakat Maal.";
+            }
+        }
+
+        // NEW FUNCTIONAL LOGIC 1: REVERSE INCOME
+        function hitungTargetIncome() {
+            let biayaPokok = parseFloat(document.getElementById('inputBiayaHidup').value) || 0;
+            if(biayaPokok <= 0) return alert('Masukkan angka nominal pengeluaran yang valid.');
+            
+            let targetGaji = biayaPokok / 0.5;
+            let gayaHidup = targetGaji * 0.3;
+            let tabungan = targetGaji * 0.2;
+
+            document.getElementById('txtTargetGaji').innerText = formatRupiah(targetGaji);
+            document.getElementById('txtTargetGaya').innerText = formatRupiah(gayaHidup);
+            document.getElementById('txtTargetTabungan').innerText = formatRupiah(tabungan);
+            document.getElementById('boxTargetIncome').style.display = "block";
+        }
+
+        // --- MODULE 3: REKSADANA ENGINE ---
+        function hitungReksadana() {
+            let totalDana = parseFloat(document.getElementById('slideDanaReksa').value) || 0;
+            document.getElementById('valDanaReksa').innerText = formatRupiah(totalDana);
+            document.getElementById('reksaRpu').innerText = formatRupiah(totalDana * 0.4);
+            document.getElementById('reksaRdpt').innerText = formatRupiah(totalDana * 0.4);
+            document.getElementById('reksaRds').innerText = formatRupiah(totalDana * 0.2);
+        }
+
+        // NEW FUNCTIONAL LOGIC 2: COMPOUND INTEREST 10 YEARS
+        function simulasiCompound10Tahun() {
+            let modalAwal = parseFloat(document.getElementById('slideDanaReksa').value) || 0;
+            let rate = parseFloat(document.getElementById('selectReturnTahunan').value) || 0.09;
+            
+            let tbody = document.getElementById('tableBodyCompound');
+            tbody.innerHTML = "";
+            
+            let saldoBerjalan = modalAwal;
+            for(let i = 1; i <= 10; i++) {
+                let profit = saldoBerjalan * rate;
+                let saldoAkhir = saldoBerjalan + profit;
+                
+                let row = `<tr>
+                    <td><strong>Tahun ${i}</strong></td>
+                    <td>${formatRupiah(saldoBerjalan)}</td>
+                    <td style="color:#34d399; font-weight:600;">+ ${formatRupiah(profit)}</td>
+                    <td><strong style="color:#60a5fa;">${formatRupiah(saldoAkhir)}</strong></td>
+                </tr>`;
+                tbody.innerHTML += row;
+                saldoBerjalan = saldoAkhir;
+            }
+            document.getElementById('boxCompoundResult').style.display = "block";
+        }
+
+        // --- MODULE 5: DANA DARURAT ENGINE ---
+        function hitungDanaDarurat() {
+            let pengeluaran = parseFloat(document.getElementById('selectPengeluaranDarurat').value) || 0;
+            let pengali = parseInt(document.getElementById('selectStatusTanggungan').value) || 4;
+            document.getElementById('txtTotalDarurat').innerText = formatRupiah(pengeluaran * pengali);
+        }
+
+        // --- MODULE 6: UTANG & DEBT RATIO ENGINE ---
+        function hitungManajemenUtang() {
+            let gaji = parseFloat(document.getElementById('slideGajiDebt').value) || 1;
+            let cicilan = parseFloat(document.getElementById('slideCicilanBulanan').value) || 0;
+            
+            document.getElementById('valGajiDebt').innerText = formatRupiah(gaji);
+            document.getElementById('valCicilanBulanan').innerText = formatRupiah(cicilan);
+
+            let rasio = Math.round((cicilan / gaji) * 100);
+            document.getElementById('txtRasioDebt').innerText = rasio + "%";
+
+            let card = document.getElementById('debtCardColor');
+            let badge = document.getElementById('badgeDebtStatus');
+            let analisis = document.getElementById('txtDebtAnalisis');
+
+            if(rasio <= 30) {
+                card.style.background = "linear-gradient(145deg, #0b1528, #020617)"; badge.className = "badge-risk bg-success"; badge.innerText = "Aman";
+                analisis.innerText = "Rasio utang Anda sangat sehat di bawah batas maksimal (30%). Aliran keuangan stabil.";
+            } else if(rasio <= 50) {
+                card.style.background = "linear-gradient(145deg, #1e1b4b, #020617)"; badge.className = "badge-risk bg-warning"; badge.innerText = "Waspada";
+                analisis.innerText = "Beban cicilan mulai menekan ruang tabungan. Batasi pengeluaran non-primer agar kas tidak pincang.";
+            } else {
+                card.style.background = "linear-gradient(145deg, #451a03, #020617)"; badge.className = "badge-risk bg-danger"; badge.innerText = "Bahaya";
+                analisis.innerText = "Kritis! Lebih dari separuh gaji habis untuk membayar utang. Stop mengambil cicilan baru segera!";
+            }
+        }
+
+        // NEW FUNCTIONAL LOGIC 3: DEBT SNOWBALL METHOD
+        function analisisPrioritasUtang() {
+            let bunga = parseFloat(document.getElementById('inputDebtBunga').value) || 0;
+            let tenor = parseFloat(document.getElementById('inputDebtTenor').value) || 0;
+            let actionBox = document.getElementById('txtDebtPriorityAction');
+
+            if(bunga > 15 || tenor < 6) {
+                actionBox.innerHTML = "Fokus ke metode <strong>Debt Avalanche</strong>! Lunasi cicilan ini terlebih dahulu karena beban bunga tahunan Anda termasuk kategori tinggi merugikan.";
+            } else {
+                actionBox.innerHTML = "Gunakan metode <strong>Debt Snowball</strong>! Bayar cicilan terkecil terlebih dahulu secara konsisten untuk membangun momentum psikologis kemenangan finansial.";
+            }
+            document.getElementById('boxDebtSnowballResult').style.display = "block";
+        }
+
+        // RUN ALL INITIALIZERS ON LOAD
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMarketTrend('uptrend');
+            simulasiBudgeting();
+            hitungReksadana();
+            hitungDanaDarurat();
+            hitungManajemenUtang();
+        });
+    </script>
+</body>
+</html>
